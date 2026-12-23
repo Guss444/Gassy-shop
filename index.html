@@ -1,1 +1,787 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gassy Shop | ร้านจำหน่ายไอดีเกมราคาถูก</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0d0914;
+            --bg-card: #171124;
+            --bg-input: #221936;
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --accent: #c084fc;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #2e2249;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Kanit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        /* Navbar */
+        nav {
+            background: rgba(23, 17, 36, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--accent);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #2e1065 0%, #171124 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 20px;
+            text-align: center;
+            margin-bottom: 24px;
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.15);
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 10px;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* Topup / Bank Info Box */
+        .bank-box {
+            background: var(--bg-card);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .bank-info h3 {
+            font-size: 1rem;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .bank-info p {
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .cat-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .cat-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            background: #221936;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .product-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-cat {
+            font-size: 0.75rem;
+            color: var(--accent);
+            background: rgba(139, 92, 246, 0.15);
+            padding: 2px 8px;
+            border-radius: 20px;
+            align-self: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            flex: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+
+        .product-price {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .product-stock {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--bg-card);
+            border: 1px dashed var(--border);
+            border-radius: 14px;
+            color: var(--text-muted);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 440px;
+            padding: 22px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .close-btn {
+            background: none;
+            color: var(--text-muted);
+            font-size: 1.4rem;
+            padding: 0 6px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: white;
+            font-size: 0.95rem;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .admin-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-input);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">GASSY SHOP</div>
+        <div class="nav-actions">
+            <span id="userDisplay" style="font-size: 0.85rem; color: var(--accent);"></span>
+            <button id="loginBtn" class="btn-outline" onclick="openModal('loginModal')">เข้าสู่ระบบ</button>
+            <button id="logoutBtn" class="btn-outline" style="display:none;" onclick="logoutUser()">ออก</button>
+            <button class="btn-primary" onclick="openAdminCheck()">แอดมิน</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+            <h1>ยินดีต้อนรับสู่ Gassy Shop</h1>
+            <p>ศูนย์รวมไอดีเกมราคาถูก ปลอดภัย ส่งไว บริการตลอด 24 ชั่วโมง</p>
+            <button class="btn-primary" onclick="openModal('topupModal')">วิธีเติมเงิน / ช่องทางชำระเงิน</button>
+        </div>
+
+        <!-- Stats (เริ่มที่ 0 ทั้งหมด) -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-num" id="statViews">0</div>
+                <div class="stat-label">ยอดเข้าชมเว็บ (ครั้ง)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="statSales">0</div>
+                <div class="stat-label">ขายสำเร็จ (รายการ)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num" id="statStock">0</div>
+                <div class="stat-label">สินค้าพร้อมส่ง (ชิ้น)</div>
+            </div>
+        </div>
+
+        <!-- Bank Info -->
+        <div class="bank-box">
+            <div class="bank-info">
+                <h3>บัญชีโอนเงินหลัก (ธนาคารกสิกรไทย - KBank)</h3>
+                <p>เลขที่บัญชี: <strong id="bankAcc" style="font-size: 1.1rem; color: #fff;">2311513314</strong></p>
+            </div>
+            <button class="btn-primary" onclick="copyBank()">คัดลอกเลขบัญชี</button>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories">
+            <button class="cat-btn active" onclick="filterCategory('all', this)">ทั้งหมด</button>
+            <button class="cat-btn" onclick="filterCategory('Roblox', this)">Roblox</button>
+            <button class="cat-btn" onclick="filterCategory('Free Fire', this)">Free Fire</button>
+            <button class="cat-btn" onclick="filterCategory('RoV', this)">RoV</button>
+            <button class="cat-btn" onclick="filterCategory('อื่นๆ', this)">อื่นๆ</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid"></div>
+    </div>
+
+    <!-- Modal: เข้าสู่ระบบลูกค้า -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>เข้าสู่ระบบ / สมัครสมาชิก</h3>
+                <button class="close-btn" onclick="closeModal('loginModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>ชื่อผู้ใช้งาน (Username)</label>
+                <input type="text" id="usernameInput" placeholder="กรอกชื่อผู้ใช้งานของคุณ">
+            </div>
+            <div class="form-group">
+                <label>รหัสผ่าน (Password)</label>
+                <input type="password" id="passwordInput" placeholder="กรอกรหัสผ่าน">
+            </div>
+            <button class="btn-primary" style="width:100%;" onclick="loginUser()">เข้าสู่ระบบ</button>
+        </div>
+    </div>
+
+    <!-- Modal: วิธีเติมเงิน -->
+    <div class="modal" id="topupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ช่องทางการชำระเงิน</h3>
+                <button class="close-btn" onclick="closeModal('topupModal')">&times;</button>
+            </div>
+            <p style="margin-bottom: 12px; color: var(--text-muted); font-size: 0.9rem;">
+                โอนเงินเข้าบัญชีด้านล่าง และแจ้งสลิปให้แอดมินตรวจสอบเพื่อรับสินค้าได้ทันที
+            </p>
+            <div style="background: var(--bg-input); padding: 14px; border-radius: 10px; margin-bottom: 16px;">
+                <div style="color: var(--success); font-weight: 600;">ธนาคารกสิกรไทย (KBank)</div>
+                <div style="font-size: 1.25rem; font-weight: 700; margin: 6px 0;">2311513314</div>
+            </div>
+            <button class="btn-primary" style="width:100%;" onclick="copyBank()">คัดลอกเลขบัญชี</button>
+        </div>
+    </div>
+
+    <!-- Modal: ยืนยันรหัสแอดมิน -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>เข้าสู่ระบบหลังบ้านแอดมิน</h3>
+                <button class="close-btn" onclick="closeModal('adminLoginModal')">&times;</button>
+            </div>
+            <div class="form-group">
+                <label>รหัสผ่านแอดมิน</label>
+                <input type="password" id="adminPassInput" placeholder="กรอกรหัสแอดมิน">
+            </div>
+            <button class="btn-primary" style="width:100%;" onclick="verifyAdmin()">ยืนยัน</button>
+        </div>
+    </div>
+
+    <!-- Modal: จัดการหลังบ้านแอดมิน -->
+    <div class="modal" id="adminPanelModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>จัดการสต็อกสินค้า (Admin)</h3>
+                <button class="close-btn" onclick="closeModal('adminPanelModal')">&times;</button>
+            </div>
+
+            <div class="form-group">
+                <label>ชื่อสินค้า / ไอดีเกม</label>
+                <input type="text" id="prodName" placeholder="เช่น ไอดี Blox Fruits ตัน 2550">
+            </div>
+            <div class="form-group">
+                <label>หมวดหมู่</label>
+                <select id="prodCat">
+                    <option value="Roblox">Roblox</option>
+                    <option value="Free Fire">Free Fire</option>
+                    <option value="RoV">RoV</option>
+                    <option value="อื่นๆ">อื่นๆ</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>ราคา (บาท)</label>
+                <input type="number" id="prodPrice" placeholder="เช่น 150">
+            </div>
+            <div class="form-group">
+                <label>จำนวนสต็อก (ชิ้น)</label>
+                <input type="number" id="prodStock" placeholder="เช่น 1" value="1">
+            </div>
+            <div class="form-group">
+                <label>ลิงก์รูปภาพ (เว้นว่างได้)</label>
+                <input type="text" id="prodImg" placeholder="https://...">
+            </div>
+            <div class="form-group">
+                <label>รายละเอียดสินค้า</label>
+                <textarea id="prodDesc" rows="2" placeholder="ระบุรายละเอียดไอดี..."></textarea>
+            </div>
+            <button class="btn-success" style="width:100%; margin-bottom: 18px;" onclick="addProduct()">+ เพิ่มสินค้าลงหน้าร้าน</button>
+
+            <h4 style="margin-bottom: 10px; font-size: 0.95rem;">รายการสินค้าในร้านปัจจุบัน</h4>
+            <div id="adminProductList"></div>
+
+            <hr style="border-color: var(--border); margin: 16px 0;">
+            <button class="btn-danger" style="width:100%;" onclick="resetAllStats()">รีเซ็ตยอดเข้าชม & ยอดขายเป็น 0</button>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_CODE = "GASSYADMIN999";
+
+        // โหลดข้อมูลจาก LocalStorage (เริ่มต้นเป็น 0 และว่างทั้งหมด)
+        let products = JSON.parse(localStorage.getItem('gassy_products')) || [];
+        let views = parseInt(localStorage.getItem('gassy_views')) || 0;
+        let sales = parseInt(localStorage.getItem('gassy_sales')) || 0;
+        let currentCategory = 'all';
+
+        // นับยอดเข้าชมเฉพาะเมื่อมีคนเปิดใช้งานหน้าเว็บ (เพิ่มทีละ 1 เมื่อโหลดหน้า)
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!sessionStorage.getItem('gassy_visited')) {
+                views += 1;
+                localStorage.setItem('gassy_views', views);
+                sessionStorage.setItem('gassy_visited', 'true');
+            }
+            checkUserLogin();
+            renderAll();
+        });
+
+        function renderAll() {
+            // คำนวณสต็อกรวมทั้งหมด
+            const totalStock = products.reduce((sum, item) => sum + parseInt(item.stock || 0), 0);
+
+            document.getElementById('statViews').innerText = views;
+            document.getElementById('statSales').innerText = sales;
+            document.getElementById('statStock').innerText = totalStock;
+
+            renderProducts();
+            renderAdminList();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            const filtered = currentCategory === 'all'
+                ? products
+                : products.filter(p => p.category === currentCategory);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <h3 style="margin-bottom: 6px; color: var(--text-main);">ยังไม่มีสินค้าในหมวดหมู่นี้</h3>
+                        <p>สินค้าทั้งหมด 0 รายการ กรุณารอแอดมินอัปเดตสต็อกสินค้า</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const isOut = item.stock <= 0;
+                const imgHtml = item.image
+                    ? `<img src="${item.image}" class="product-img" alt="${item.name}" onerror="this.outerHTML='<div class=product-img>GASSY SHOP</div>'">`
+                    : `<div class="product-img">GASSY SHOP</div>`;
+
+                grid.innerHTML += `
+                    <div class="product-card">
+                        ${imgHtml}
+                        <div class="product-body">
+                            <span class="product-cat">${item.category}</span>
+                            <div class="product-title">${item.name}</div>
+                            <div class="product-desc">${item.desc || 'พร้อมจัดส่งทันทีหลังชำระเงิน'}</div>
+                            <div class="product-footer">
+                                <div>
+                                    <div class="product-price">฿${Number(item.price).toLocaleString()}</div>
+                                    <div class="product-stock">คงเหลือ: ${item.stock} ชิ้น</div>
+                                </div>
+                                <button class="${isOut ? 'btn-outline' : 'btn-primary'}"
+                                    ${isOut ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''}
+                                    onclick="buyProduct(${item.id})">
+                                    ${isOut ? 'สินค้าหมด' : 'สั่งซื้อเลย'}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function filterCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderProducts();
+        }
+
+        function buyProduct(id) {
+            const user = localStorage.getItem('gassy_user');
+            if (!user) {
+                alert('กรุณาเข้าสู่ระบบก่อนทำการสั่งซื้อสินค้าครับ');
+                openModal('loginModal');
+                return;
+            }
+
+            const idx = products.findIndex(p => p.id === id);
+            if (idx === -1 || products[idx].stock <= 0) return;
+
+            const item = products[idx];
+            const confirmBuy = confirm(`ยืนยันการสั่งซื้อ "${item.name}" ราคา ${item.price} บาท?\n\n(กรุณาโอนเงินเข้าบัญชีกสิกร 2311513314 และแจ้งสลิปแอดมิน)`);
+
+            if (confirmBuy) {
+                products[idx].stock -= 1;
+                sales += 1;
+                localStorage.setItem('gassy_products', JSON.stringify(products));
+                localStorage.setItem('gassy_sales', sales);
+                renderAll();
+                alert('ทำรายการสั่งซื้อสำเร็จ! กรุณาโอนเงินและส่งสลิปให้แอดมินเพื่อรับไอดีครับ');
+            }
+        }
+
+        // ระบบสมาชิก
+        function loginUser() {
+            const user = document.getElementById('usernameInput').value.trim();
+            if (!user) {
+                alert('กรุณากรอกชื่อผู้ใช้งาน');
+                return;
+            }
+            localStorage.setItem('gassy_user', user);
+            closeModal('loginModal');
+            checkUserLogin();
+        }
+
+        function logoutUser() {
+            localStorage.removeItem('gassy_user');
+            checkUserLogin();
+        }
+
+        function checkUserLogin() {
+            const user = localStorage.getItem('gassy_user');
+            if (user) {
+                document.getElementById('userDisplay').innerText = `สวัสดี, ${user}`;
+                document.getElementById('loginBtn').style.display = 'none';
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+            } else {
+                document.getElementById('userDisplay').innerText = '';
+                document.getElementById('loginBtn').style.display = 'inline-block';
+                document.getElementById('logoutBtn').style.display = 'none';
+            }
+        }
+
+        // ระบบแอดมิน
+        function openAdminCheck() {
+            if (sessionStorage.getItem('gassy_is_admin') === 'true') {
+                openModal('adminPanelModal');
+            } else {
+                openModal('adminLoginModal');
+            }
+        }
+
+        function verifyAdmin() {
+            const pass = document.getElementById('adminPassInput').value;
+            if (pass === ADMIN_CODE) {
+                sessionStorage.setItem('gassy_is_admin', 'true');
+                document.getElementById('adminPassInput').value = '';
+                closeModal('adminLoginModal');
+                openModal('adminPanelModal');
+            } else {
+                alert('รหัสผ่านแอดมินไม่ถูกต้อง!');
+            }
+        }
+
+        function addProduct() {
+            const name = document.getElementById('prodName').value.trim();
+            const category = document.getElementById('prodCat').value;
+            const price = parseFloat(document.getElementById('prodPrice').value);
+            const stock = parseInt(document.getElementById('prodStock').value);
+            const image = document.getElementById('prodImg').value.trim();
+            const desc = document.getElementById('prodDesc').value.trim();
+
+            if (!name || isNaN(price) || isNaN(stock)) {
+                alert('กรุณากรอกชื่อสินค้า ราคา และจำนวนสต็อกให้ครบครับ');
+                return;
+            }
+
+            products.push({
+                id: Date.now(),
+                name,
+                category,
+                price,
+                stock,
+                image,
+                desc
+            });
+
+            localStorage.setItem('gassy_products', JSON.stringify(products));
+
+            document.getElementById('prodName').value = '';
+            document.getElementById('prodPrice').value = '';
+            document.getElementById('prodStock').value = '1';
+            document.getElementById('prodImg').value = '';
+            document.getElementById('prodDesc').value = '';
+
+            renderAll();
+            alert('เพิ่มสินค้าลงหน้าร้านเรียบร้อยแล้ว!');
+        }
+
+        function deleteProduct(id) {
+            if (!confirm('ต้องการลบสินค้ารายการนี้ใช่ไหม?')) return;
+            products = products.filter(p => p.id !== id);
+            localStorage.setItem('gassy_products', JSON.stringify(products));
+            renderAll();
+        }
+
+        function renderAdminList() {
+            const list = document.getElementById('adminProductList');
+            if (products.length === 0) {
+                list.innerHTML = '<p style="color:var(--text-muted); font-size:0.85rem;">ยังไม่มีสินค้าในระบบ (0 รายการ)</p>';
+                return;
+            }
+            list.innerHTML = products.map(p => `
+                <div class="admin-item">
+                    <div>
+                        <strong>${p.name}</strong><br>
+                        <span style="font-size:0.8rem; color:var(--text-muted);">฿${p.price} | คงเหลือ ${p.stock} ชิ้น</span>
+                    </div>
+                    <button class="btn-danger" style="padding:4px 10px; font-size:0.8rem;" onclick="deleteProduct(${p.id})">ลบ</button>
+                </div>
+            `).join('');
+        }
+
+        function resetAllStats() {
+            if (!confirm('ต้องการรีเซ็ตยอดเข้าชมและยอดขายกลับเป็น 0 ใช่ไหม?')) return;
+            views = 0;
+            sales = 0;
+            localStorage.setItem('gassy_views', 0);
+            localStorage.setItem('gassy_sales', 0);
+            sessionStorage.removeItem('gassy_visited');
+            renderAll();
+            alert('รีเซ็ตยอดสถิติเป็น 0 เรียบร้อยแล้ว');
+        }
+
+        function copyBank() {
+            navigator.clipboard.writeText('2311513314');
+            alert('คัดลอกเลขบัญชีกสิกร 2311513314 เรียบร้อยแล้วครับ!');
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.add('open');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('open');
+        }
+    </script>
+</body>
+</html>
